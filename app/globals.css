@@ -1,188 +1,99 @@
-/* ===============================
-   Tipografia Global
-================================= */
+@import "tailwindcss";
+
+:root {
+  --background-light: #ffffff;
+  --background-dark: #0a0a0a;
+  --foreground-light: #171717;
+  --foreground-dark: #fafafa;
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --card-light: #ffffff;
+  --card-dark: #171717;
+  --border-light: #e5e5e5;
+  --border-dark: #262626;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  font-family: 'Helvetica', sans-serif;
-  margin: 0;
-  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* ===============================
-   Tema Light / Dark
-================================= */
 body.light {
-  background-color: #F8F9FA;
-  color: #1F1F1F;
+  background-color: var(--background-light);
+  color: var(--foreground-light);
 }
 
 body.dark {
-  background-color: #1a1a1a;
-  color: #f2f2f2;
+  background-color: var(--background-dark);
+  color: var(--foreground-dark);
 }
 
-/* ===============================
-   Container geral
-================================= */
-.app-container {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 2rem 1rem;
-}
-
-/* ===============================
-   Cabeçalhos
-================================= */
-h1, h2, h3, h4 {
-  font-family: 'Helvetica', sans-serif;
-  margin-bottom: 1rem;
-}
-
-h1 { font-size: 2.2rem; }
-h2 { font-size: 1.8rem; }
-h3 { font-size: 1.4rem; }
-h4 { font-size: 1.2rem; }
-
-/* ===============================
-   Cards
-================================= */
 .card {
-  background-color: white;
-  border-radius: 12px;
-  box-shadow: 0px 2px 10px rgba(0,0,0,0.08);
-  border: 1px solid #EDEDED;
-  padding: 20px;
-  margin-bottom: 1.5rem;
+  background-color: var(--card-light);
+  border: 1px solid var(--border-light);
   transition: all 0.3s ease;
 }
 
 body.dark .card {
-  background-color: #2b2b2b;
-  border: 1px solid #444;
-  box-shadow: 0px 2px 12px rgba(0,0,0,0.4);
+  background-color: var(--card-dark);
+  border: 1px solid var(--border-dark);
 }
 
-/* ===============================
-   Botões de projeto
-================================= */
-.project-btn {
-  display: inline-block;
-  padding: 10px 20px;
-  border-radius: 8px;
-  background-color: #4F8BF9;
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+}
+
+body.dark .card:hover {
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--primary);
   color: white;
   font-weight: 500;
-  text-decoration: none;
-  margin-top: 10px;
-  transition: all 0.3s ease;
-}
-
-.project-btn:hover {
-  background-color: #3A6FD9;
-}
-
-body.dark .project-btn {
-  background-color: #6b9cff;
-}
-
-body.dark .project-btn:hover {
-  background-color: #4f8bf9;
-}
-
-/* ===============================
-   Divisores
-================================= */
-.divider {
-  height: 1px;
-  background-color: #EDEDED;
-  margin: 2rem 0;
-}
-
-body.dark .divider {
-  background-color: #444;
-}
-
-/* ===============================
-   Imagens
-================================= */
-img {
-  max-width: 100%;
-  border-radius: 12px;
-}
-
-/* ===============================
-   Footer / Contato
-================================= */
-.footer {
-  margin-top: 3rem;
-  font-size: 0.95rem;
-  color: #333;
-}
-
-body.dark .footer {
-  color: #ccc;
-}
-
-.footer a {
-  color: #4F8BF9;
+  border-radius: 0.5rem;
+  transition: all 0.2s ease;
   text-decoration: none;
 }
 
-.footer a:hover {
-  text-decoration: underline;
-}
-
-/* ===============================
-   Columns / Responsividade simples
-================================= */
-.columns {
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-}
-
-.column {
-  flex: 1;
-  min-width: 200px;
-}
-
-/* ===============================
-   Botão Toggle Tema
-================================= */
-.theme-toggle-btn {
-  padding: 8px 16px;
-  border-radius: 8px;
-  border: none;
-  cursor: pointer;
-  margin-bottom: 1.5rem;
-  transition: all 0.3s ease;
-}
-
-/* ===============================
-   Pequenos ajustes de links
-================================= */
-a {
-  text-decoration: none;
-  color: inherit;
-}
-
-a:hover {
-  opacity: 0.8;
-  transition: opacity 0.3s ease;
-}
-.badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: 0.6rem 0 1rem 0;
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-2px);
 }
 
 .badge {
-  background: #e8e8e8;
-  color: #333;
-  padding: 0.25rem 0.55rem;
-  border-radius: 6px;
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background-color: var(--border-light);
+  color: var(--foreground-light);
+  border-radius: 9999px;
   font-size: 0.75rem;
   font-weight: 500;
-  border: 1px solid #d0d0d0;
+}
+
+body.dark .badge {
+  background-color: var(--border-dark);
+  color: var(--foreground-dark);
+}
+
+.section-title {
+  font-size: 1.875rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 1.5rem;
+  }
 }

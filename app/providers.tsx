@@ -2,21 +2,20 @@
 
 import { createContext, useEffect, useState } from "react";
 
+function getStoredTheme(): "light" | "dark" {
+  if (typeof window === "undefined") return "light";
+  const saved = localStorage.getItem("theme");
+  return (saved === "light" || saved === "dark") ? saved : "light";
+}
+
 export const ThemeContext = createContext({
-  theme: "light",
+  theme: "light" as "light" | "dark",
   toggleTheme: () => {},
 });
 
 export default function Providers({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState("light");
+  const [theme, setTheme] = useState<"light" | "dark">(getStoredTheme);
 
-  // Ler tema salvo
-  useEffect(() => {
-    const saved = localStorage.getItem("theme");
-    if (saved) setTheme(saved);
-  }, []);
-
-  // Aplicar tema ao body
   useEffect(() => {
     document.body.className = theme;
     localStorage.setItem("theme", theme);

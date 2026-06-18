@@ -1,35 +1,89 @@
+"use client";
+
+import { motion } from "framer-motion";
+
+const contactLinks = [
+  {
+    label: "Email",
+    value: "valdiraw@yahoo.com.br",
+    href: "mailto:valdiraw@yahoo.com.br",
+    icon: (
+      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+      </svg>
+    ),
+    gradient: "from-blue-500 to-cyan-500",
+  },
+  {
+    label: "LinkedIn",
+    value: "Valdir Albino Wallauer",
+    href: "https://www.linkedin.com/in/valdir-albino-wallauer-11682376",
+    icon: (
+      <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+      </svg>
+    ),
+    gradient: "from-blue-600 to-blue-700",
+  },
+  {
+    label: "GitHub",
+    value: "VAW1970",
+    href: "https://github.com/VAW1970",
+    icon: (
+      <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+      </svg>
+    ),
+    gradient: "from-gray-700 to-gray-900",
+  },
+];
+
 export default function Footer() {
   return (
-    <>
-      <footer className="footer">
-        <h3>📬 Contato</h3>
+    <footer className="card rounded-2xl p-8 mt-16 relative overflow-hidden">
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-64 h-64 bg-gradient-to-br from-blue-500/10 to-purple-500/10 rounded-full blur-3xl" />
+      
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+        viewport={{ once: true }}
+        className="relative"
+      >
+        <h3 className="text-xl font-semibold mb-6 text-center">
+          <span className="bg-gradient-to-r from-blue-600 via-purple-600 to-blue-600 bg-clip-text text-transparent">
+            Vamos Conversar?
+          </span>
+        </h3>
 
-        <p>
-          📧 <strong>Email:</strong>{" "}
-          <a href="mailto:valdiraw@yahoo.com.br">valdiraw@yahoo.com.br</a>
+        <p className="text-center text-gray-600 dark:text-gray-400 mb-8 max-w-xl mx-auto">
+          Estou sempre aberto a novas oportunidades, colaborações e conversas 
+          sobre tecnologia, data science e desenvolvimento de software.
         </p>
 
-        <p>
-          💼 <strong>LinkedIn:</strong>{" "}
-          <a
-            href="https://www.linkedin.com/in/valdir-albino-wallauer-11682376"
-            target="_blank"
-          >
-            linkedin.com/in/valdir-albino-wallauer-11682376
-          </a>
-        </p>
+        <div className="flex flex-col sm:flex-row justify-center gap-4 mb-8">
+          {contactLinks.map((contact) => (
+            <a
+              key={contact.label}
+              href={contact.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center justify-center gap-3 px-6 py-3.5 rounded-xl border border-gray-300 dark:border-gray-700 hover:border-transparent transition-all duration-300 hover:scale-105 hover:shadow-lg"
+            >
+              <div className={`inline-flex items-center justify-center w-10 h-10 rounded-lg bg-gradient-to-br ${contact.gradient} text-white group-hover:scale-110 transition-transform`}>
+                {contact.icon}
+              </div>
+              <span className="font-medium">{contact.label}</span>
+            </a>
+          ))}
+        </div>
 
-        <p>
-          🐙 <strong>GitHub:</strong>{" "}
-          <a href="https://github.com/VAW1970" target="_blank">
-            github.com/VAW1970
-          </a>
-        </p>
-
-        <p className="footer-copy">
-          © {new Date().getFullYear()} - Portfólio de Valdir Albino Wallauer
-        </p>
-      </footer>
-    </>
+        <div className="border-t border-gray-200 dark:border-gray-800 pt-6 text-center">
+          <p className="text-sm text-gray-500 dark:text-gray-500">
+            © {new Date().getFullYear()} Valdir Albino Wallauer. Todos os direitos reservados.
+          </p>
+        </div>
+      </motion.div>
+    </footer>
   );
 }

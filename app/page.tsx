@@ -13,60 +13,67 @@ export default function Home() {
   const { theme, toggleTheme } = useContext(ThemeContext);
 
   return (
-    <main style={{ padding: "2rem" }}>
-      {/* Botão Light/Dark */}
-      <button
-        onClick={toggleTheme}
-        style={{
-          padding: "8px 16px",
-          borderRadius: "8px",
-          border: "none",
-          cursor: "pointer",
-          marginBottom: "1.5rem",
-          background: theme === "light" ? "#222" : "#ddd",
-          color: theme === "light" ? "#fff" : "#000",
-        }}
-      >
-        {theme === "light" ? "🌙 Modo Escuro" : "☀️ Modo Claro"}
-      </button>
+    <main className="min-h-screen">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <motion.header
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="flex justify-end mb-8"
+        >
+          <button
+            onClick={toggleTheme}
+            className="flex items-center gap-2 px-4 py-2 rounded-lg border transition-all duration-200 hover:scale-105"
+            style={{
+              background: theme === "light" ? "#171717" : "#fafafa",
+              color: theme === "light" ? "#fafafa" : "#171717",
+              borderColor: theme === "light" ? "#e5e5e5" : "#262626",
+            }}
+          >
+            {theme === "light" ? "🌙" : "☀️"}
+            <span className="text-sm font-medium hidden sm:inline">
+              {theme === "light" ? "Modo Escuro" : "Modo Claro"}
+            </span>
+          </button>
+        </motion.header>
 
-      {/* HEADER */}
-      <motion.div
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-      >
-        <Header />
-      </motion.div>
+        <motion.section
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+        >
+          <Header />
+        </motion.section>
 
-      {/* SKILLS */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.6 }}
-        viewport={{ once: true }}
-      >
-        <Skills />
-      </motion.div>
+        <motion.section
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true, margin: "-100px" }}
+          className="py-16 sm:py-24"
+        >
+          <Skills />
+        </motion.section>
 
-      {/* PROJECTS */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.8 }}
-        viewport={{ once: true }}
-      >
-        <Projects />
-      </motion.div>
+        <motion.section
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ duration: 0.6 }}
+          viewport={{ once: true, margin: "-100px" }}
+          className="py-16 sm:py-24"
+        >
+          <Projects />
+        </motion.section>
 
-      {/* FOOTER */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.5 }}
-      >
-        <Footer />
-      </motion.div>
+        <motion.footer
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          viewport={{ once: true }}
+        >
+          <Footer />
+        </motion.footer>
+      </div>
     </main>
   );
 }

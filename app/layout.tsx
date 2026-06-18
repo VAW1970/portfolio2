@@ -1,12 +1,36 @@
 // app/layout.tsx
-import "./globals.css"; // seu CSS global (tema dark/light, cards, botões, etc.)
-import Providers from "./providers"; // Theme + Context Providers
+import "./globals.css";
+import Providers from "./providers";
 import type { ReactNode } from "react";
 
 export const metadata = {
-  title: "Portfólio - Valdir Albino Wallauer",
+  title: "Valdir Albino Wallauer | Data Science & Desenvolvimento Web",
   description:
-    "Portfólio profissional de transição de carreira para Data Science, IA e Desenvolvimento Web",
+    "Portfólio profissional de Valdir Albino Wallauer - Especialista em Data Science, Inteligência Artificial e Desenvolvimento Web. Transição de carreira integrando Química Industrial com tecnologia.",
+  keywords: [
+    "Data Science",
+    "Inteligência Artificial",
+    "Python",
+    "TypeScript",
+    "Next.js",
+    "React",
+    "Machine Learning",
+    "RAG",
+    "Visão Computacional",
+    "Portfólio",
+  ].join(", "),
+  authors: [{ name: "Valdir Albino Wallauer" }],
+  openGraph: {
+    title: "Valdir Albino Wallauer | Data Science & Desenvolvimento Web",
+    description:
+      "Portfólio profissional de Data Science, IA e Desenvolvimento Web",
+    type: "website",
+    locale: "pt_BR",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
   icons: {
     icon: "/favicon.ico",
   },
@@ -18,16 +42,14 @@ interface RootLayoutProps {
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang="pt-br">
+    <html lang="pt-BR">
       <head>
-        {/* SEO/meta tags extras podem ser adicionadas aqui */}
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#3b82f6" />
       </head>
-      <body>
-        {/* Providers incluem ThemeContext e outros Context Providers */}
+      <body className="antialiased">
         <Providers>
-          <div className="app-container">
-            {children}
-          </div>
+          {children}
         </Providers>
       </body>
     </html>
