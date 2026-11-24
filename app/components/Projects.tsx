@@ -51,7 +51,7 @@ const projects = [
   {
     title: "Extração2",
     description:
-      "Plataforma de extração de dados e documentos com backend Django, banco PostgreSQL com pgvector e execução em containers Docker (gunicorn + WhiteNoise) no home server. Estrutura informações não estruturadas e disponibiliza a aplicação via Vercel.",
+      "Plataforma de extração de dados e documentos com backend Django, banco PostgreSQL com pgvector e execução em containers Docker.",
     badges: ["Python", "Django", "PostgreSQL", "pgvector", "Docker"],
     links: [
       { label: "Ver Aplicação", url: "https://extracao2.vercel.app/", icon: linkOutIcon },
