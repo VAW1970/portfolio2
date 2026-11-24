@@ -1,16 +1,20 @@
 @import "tailwindcss";
 
 :root {
-  --background-light: #ffffff;
-  --background-dark: #0a0a0a;
-  --foreground-light: #171717;
-  --foreground-dark: #fafafa;
-  --primary: #3b82f6;
-  --primary-hover: #2563eb;
+  --background-light: #F7F5EF;   /* Paper — fundo editorial claro */
+  --background-dark: #061827;    /* Abyss — fundo escuro */
+  --foreground-light: #142331;   /* Graphite */
+  --foreground-dark: #F7F5EF;    /* Paper */
+  --primary: #0A2540;            /* Navy — principal */
+  --primary-hover: #00D4FF;      /* Signal Cyan — rota e ação */
+  --accent: #D6B46A;             /* Soft Gold — checkpoint */
   --card-light: #ffffff;
-  --card-dark: #171717;
-  --border-light: #e5e5e5;
-  --border-dark: #262626;
+  --card-dark: #0A2540;
+  --border-light: #D8E0E3;       /* Line */
+  --border-dark: rgba(255, 255, 255, 0.12);
+  --muted: #587084;
+  --ink-light: #4B6170;
+  --ink-dark: #B9C6D0;
 }
 
 html {
@@ -18,7 +22,7 @@ html {
 }
 
 body {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 

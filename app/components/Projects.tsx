@@ -2,22 +2,73 @@
 
 import { motion, Variants } from "framer-motion";
 
+const flaskIcon = (
+  <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} viewBox="0 0 24 24">
+    <path d="M7 4h8a1 1 0 011 1v12a1 1 0 01-1 1H7a1 1 0 01-1-1V5a1 1 0 011-1Z" />
+    <path d="M7 10h8M9 6h4M9 14h4" />
+  </svg>
+);
+
+const glasswareIcon = (
+  <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} viewBox="0 0 24 24">
+    <circle cx="12" cy="13" r="6" />
+    <path d="M12 7V6M6 13h1M18 13h1M9 16L12 19L15 16" />
+  </svg>
+);
+
+const ragIcon = (
+  <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} viewBox="0 0 24 24">
+    <rect x="5" y="3" width="10" height="18" rx="1" />
+    <path d="M9 8h4M9 12h4M9 16h3M5 20h14" />
+    <circle cx="8" cy="10" r="1" fill="currentColor" />
+    <circle cx="14" cy="14" r="1" fill="currentColor" />
+    <path d="M8 10L14 14" strokeWidth={1.5} />
+  </svg>
+);
+
+const extractIcon = (
+  <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} viewBox="0 0 24 24">
+    <rect x="5" y="3" width="10" height="18" rx="1" />
+    <path d="M9 8h6M9 12h6M9 16h6" />
+    <path d="M12 6V14M9 11L12 14L15 11" />
+  </svg>
+);
+
+const pythonIcon = (
+  <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="3" />
+    <path d="M12 9c-1.7 0-3 1.3-3 3s1.3 3 3 3 3-1.3 3-3-1.3-3-3-3ZM5 5l7 7M19 5l-7 7" />
+  </svg>
+);
+
+const linkOutIcon = (
+  <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} viewBox="0 0 24 24">
+    <path d="M5 12h14M12 5l7 7-7 7" />
+  </svg>
+);
+
 const projects = [
+  {
+    title: "Extração2",
+    description:
+      "Plataforma de extração de dados e documentos com backend Django, banco PostgreSQL com pgvector e execução em containers Docker (gunicorn + WhiteNoise) no home server. Estrutura informações não estruturadas e disponibiliza a aplicação via Vercel.",
+    badges: ["Python", "Django", "PostgreSQL", "pgvector", "Docker"],
+    links: [
+      { label: "Ver Aplicação", url: "https://extracao2.vercel.app/", icon: linkOutIcon },
+    ],
+    gradient: "from-[#00D4FF] to-[#D6B46A]",
+    icon: extractIcon,
+  },
   {
     title: "Gerenciamento de Reagentes Químicos",
     description:
-      "Aplicação completa para controle de reagentes químicos com autenticação, gestão de estoque, controle de validade e sistema de alertas automáticos. Desenvolvido em duas versões demonstrando evolução tecnológica.",
-    badges: ["Python", "Django", "SQLite", "TypeScript", "Next.js", "Autenticação"],
+      "Aplicação completa para controle de reagentes químicos com autenticação, gestão de estoque, controle de validade e sistema de alertas automáticos.",
+    badges: ["Python", "Django", "SQLite", "Next.js", "Autenticação"],
     links: [
-      { label: "Versão Python", url: "https://vaw.pythonanywhere.com/", icon: "🐍" },
-      { label: "Versão TypeScript", url: "https://chemstore2.vercel.app/", icon: "⚡" },
+      { label: "Versão Python", url: "https://vaw.pythonanywhere.com/", icon: pythonIcon },
     ],
-    gradient: "from-emerald-500 to-teal-500",
-    icon: (
-      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
-      </svg>
-    ),
+    gradient: "from-[#0A2540] to-[#00D4FF]",
+    icon: flaskIcon,
   },
   {
     title: "IA — Identificação de Vidrarias de Laboratório",
@@ -25,15 +76,10 @@ const projects = [
       "Sistema de visão computacional que utiliza redes neurais convolucionais para classificar automaticamente vidrarias de laboratório a partir de imagens. Interface intuitiva via Streamlit.",
     badges: ["Python", "PyTorch", "TensorFlow", "OpenCV", "Streamlit", "Visão Computacional"],
     links: [
-      { label: "Ver Aplicação", url: "https://labglassware.streamlit.app/", icon: "🚀" },
+      { label: "Ver Aplicação", url: "https://labglassware.streamlit.app/", icon: linkOutIcon },
     ],
-    gradient: "from-violet-500 to-purple-500",
-    icon: (
-      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-      </svg>
-    ),
+    gradient: "from-[#19D3C5] to-[#0A2540]",
+    icon: glasswareIcon,
   },
   {
     title: "IA com RAG — Assistente para Artigos Científicos",
@@ -41,14 +87,10 @@ const projects = [
       "Assistente inteligente baseado em RAG (Retrieval-Augmented Generation) que processa PDFs de artigos científicos, extraindo conteúdo e respondendo perguntas contextualizadas com base no documento.",
     badges: ["Python", "LangChain", "TypeScript", "RAG", "Vector DB", "PDF Parsing"],
     links: [
-      { label: "Ver Assistente", url: "https://vawarticles3.vercel.app", icon: "📖" },
+      { label: "Ver Assistente", url: "https://vawarticles3.vercel.app", icon: linkOutIcon },
     ],
-    gradient: "from-blue-500 to-indigo-500",
-    icon: (
-      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-      </svg>
-    ),
+    gradient: "from-[#0A2540] to-[#D6B46A]",
+    icon: ragIcon,
   },
 ];
 
@@ -71,7 +113,7 @@ export default function Projects() {
         viewport={{ once: true }}
         className="section-title"
       >
-        <span className="bg-gradient-to-r from-blue-600 via-purple-600 to-blue-600 bg-clip-text text-transparent">
+        <span className="bg-gradient-to-r from-[#0A2540] via-[#00D4FF] to-[#D6B46A] bg-clip-text text-transparent">
           Projetos em Destaque
         </span>
       </motion.h2>
@@ -88,7 +130,7 @@ export default function Projects() {
           >
             <div className={`absolute top-0 left-0 w-full h-1 bg-gradient-to-r ${project.gradient}`} />
             <div className={`absolute -top-20 -right-20 w-40 h-40 bg-gradient-to-br ${project.gradient} opacity-5 rounded-full blur-3xl group-hover:opacity-10 transition-opacity`} />
-            
+
             <div className="flex items-start gap-4 mb-4">
               <div className={`inline-flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br ${project.gradient} text-white shadow-lg group-hover:scale-110 transition-transform duration-300 flex-shrink-0`}>
                 {project.icon}
@@ -102,7 +144,7 @@ export default function Projects() {
               {project.badges.map((badge) => (
                 <span
                   key={badge}
-                  className="px-3 py-1.5 rounded-full text-xs font-medium bg-gradient-to-r from-gray-100 to-gray-50 dark:from-gray-800 dark:to-gray-900 border border-gray-200 dark:border-gray-700 hover:border-blue-400 dark:hover:border-blue-500 transition-colors cursor-default"
+                  className="px-3 py-1.5 rounded-full text-xs font-medium border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 text-gray-700 dark:text-gray-300 hover:border-[#00D4FF] dark:hover:border-[#00D4FF]/50 hover:text-[#00D4FF] dark:hover:text-[#00D4FF] transition-colors cursor-default"
                 >
                   {badge}
                 </span>
@@ -120,9 +162,9 @@ export default function Projects() {
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`group/btn inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-gradient-to-r ${project.gradient} text-white text-sm font-medium transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/25 hover:scale-105`}
+                  className={`group/btn inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-gradient-to-r ${project.gradient} text-white text-sm font-medium transition-all duration-300 hover:shadow-lg hover:shadow-[#00D4FF]/30 hover:scale-105`}
                 >
-                  <span className="group-hover/btn:rotate-12 transition-transform">{link.icon}</span>
+                  {link.icon}
                   {link.label}
                 </a>
               ))}
