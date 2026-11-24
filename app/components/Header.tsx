@@ -3,70 +3,6 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 
-const knowItems = [
-  {
-    text: "Inteligência Artificial & Machine Learning",
-    gradient: "from-[#0A2540] to-[#00D4FF]",
-    icon: (
-      <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} viewBox="0 0 24 24">
-        <circle cx="4" cy="6" r="1.5" fill="currentColor" />
-        <circle cx="8" cy="6" r="1.5" fill="currentColor" />
-        <circle cx="12" cy="6" r="1.5" fill="currentColor" />
-        <circle cx="8" cy="18" r="1.5" fill="currentColor" />
-        <circle cx="12" cy="18" r="1.5" fill="currentColor" />
-        <circle cx="16" cy="18" r="1.5" fill="currentColor" />
-        <path d="M4 6l4 12M8 6v12M12 6l-4 12M8 6l8 12M12 6l4 12" />
-      </svg>
-    ),
-  },
-  {
-    text: "Ciência de Dados & Python",
-    gradient: "from-[#19D3C5] to-[#0A2540]",
-    icon: (
-      <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} viewBox="0 0 24 24">
-        <circle cx="4" cy="20" r="1.5" fill="currentColor" />
-        <circle cx="8" cy="14" r="1.5" fill="currentColor" />
-        <circle cx="12" cy="18" r="1.5" fill="currentColor" />
-        <circle cx="16" cy="10" r="1.5" fill="currentColor" />
-        <circle cx="20" cy="6" r="1.5" fill="currentColor" />
-        <path d="M4 20L8 14L12 18L16 10L20 6" />
-      </svg>
-    ),
-  },
-  {
-    text: "Desenvolvimento Web (Next.js / React)",
-    gradient: "from-[#00D4FF] to-[#D6B46A]",
-    icon: (
-      <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} viewBox="0 0 24 24">
-        <polyline points="12 2 12 14" />
-        <polyline points="6 14 12 2 18 14" />
-        <polyline points="6 20 6 10 12 20 18 10" />
-      </svg>
-    ),
-  },
-  {
-    text: "RAG & LLMs",
-    gradient: "from-[#0A2540] to-[#D6B46A]",
-    icon: (
-      <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} viewBox="0 0 24 24">
-        <rect x="4" y="3" width="10" height="18" rx="1" />
-        <path d="M8 8h6M8 12h6M8 16h5M4 20h16" />
-      </svg>
-    ),
-  },
-  {
-    text: "Visão Computacional",
-    gradient: "from-[#D6B46A] to-[#19D3C5]",
-    icon: (
-      <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} viewBox="0 0 24 24">
-        <ellipse cx="12" cy="12" rx="8" ry="6" />
-        <circle cx="12" cy="12" r="3" fill="currentColor" />
-        <path d="M4 12Q12 6 20 12" />
-      </svg>
-    ),
-  },
-];
-
 const contactLinks = [
   {
     label: "Email",
@@ -120,36 +56,13 @@ export default function Header() {
         </h1>
 
         <p className="text-lg sm:text-xl text-[#00D4FF] mb-6 font-light">
-          Data Science • IA • Desenvolvimento Web
+          Python • IA • Desenvolvimento Web
         </p>
 
         <p className="text-gray-700 dark:text-gray-300 mb-4 leading-relaxed">
           Obrigado por visitar meu portfólio! Sou um profissional em transição para a área de Tecnologia,{" "}
           integrando minha trajetória na Química Industrial com novas competências em programação, inteligência artificial e desenvolvimento web.
         </p>
-
-        <p className="text-gray-700 dark:text-gray-300 mb-6 leading-relaxed">
-          Atualmente, estou focado em aprofundar conhecimentos em:
-        </p>
-
-        <ul className="grid gap-3 md:grid-cols-2 lg:grid-cols-3 mb-8">
-          {knowItems.map((item, index) => (
-            <motion.li
-              key={item.text}
-              initial={{ opacity: 0, x: -10 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.4, delay: 0.4 + index * 0.1 }}
-              className="flex items-center gap-3 p-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white/60 dark:bg-white/5 hover:border-[#00D4FF] dark:hover:border-[#00D4FF]/50 transition-colors"
-            >
-              <div className={`inline-flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br ${item.gradient} text-white shadow-lg flex-shrink-0`}>
-                {item.icon}
-              </div>
-              <span className="text-sm font-medium text-gray-700 dark:text-gray-300 leading-snug">
-                {item.text}
-              </span>
-            </motion.li>
-          ))}
-        </ul>
 
         <div className="flex flex-wrap gap-3">
           {contactLinks.map((contact) => (

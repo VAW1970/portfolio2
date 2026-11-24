@@ -65,8 +65,8 @@ const projects = [
       "Aplicação completa para controle de reagentes químicos com autenticação, gestão de estoque, controle de validade e sistema de alertas automáticos.",
     badges: ["Python", "Django", "SQLite", "Next.js", "Autenticação"],
     links: [
-      { label: "Versão Python", url: "https://vaw.pythonanywhere.com/", icon: pythonIcon },
-    ],
+          { label: "Ver Aplicação", url: "https://vaw.pythonanywhere.com/", icon: pythonIcon },
+        ],
     gradient: "from-[#0A2540] to-[#00D4FF]",
     icon: flaskIcon,
   },
@@ -118,7 +118,7 @@ export default function Projects() {
         </span>
       </motion.h2>
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
         {projects.map((project) => (
           <motion.article
             key={project.title}

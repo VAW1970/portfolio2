@@ -13,7 +13,7 @@ const skillCategories = [
         <ellipse cx="12" cy="8" rx="6" ry="3" fill="currentColor" />
       </svg>
     ),
-    skills: ["Python", "Django", "SQLite", "ETL & Dados", "Git/GitHub"],
+    skills: ["Python", "Django", "PostgreSQL", "ETL & Dados", "Git/GitHub"],
   },
   {
     title: "Web & Frontend",
@@ -25,7 +25,7 @@ const skillCategories = [
         <path d="M8 10L12 8L16 10M8 14L12 16L16 14" />
       </svg>
     ),
-    skills: ["Next.js", "React", "TypeScript", "JavaScript", "Autenticação"],
+    skills: ["Next.js", "React", "TypeScript", "JavaScript", "Streamlit"],
   },
   {
     title: "Inteligência Artificial",
@@ -52,7 +52,7 @@ const skillCategories = [
         <path d="M4 12Q12 6 20 12" strokeWidth={1.5} />
       </svg>
     ),
-    skills: ["PyTorch", "TensorFlow", "OpenCV", "Streamlit", "Visão Computacional"],
+    skills: ["PyTorch", "TensorFlow", "OpenCV"],
   },
 ];
 

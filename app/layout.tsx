@@ -4,11 +4,10 @@ import Providers from "./providers";
 import type { ReactNode } from "react";
 
 export const metadata = {
-  title: "Valdir Albino Wallauer | Data Science & Desenvolvimento Web",
+  title: "Valdir Albino Wallauer | Python & Desenvolvimento Web",
   description:
-    "Portfólio profissional de Valdir Albino Wallauer - Especialista em Data Science, Inteligência Artificial e Desenvolvimento Web. Transição de carreira integrando Química Industrial com tecnologia.",
+    "Portfólio profissional de Valdir Albino Wallauer - Especialista em Python, Inteligência Artificial e Desenvolvimento Web. Transição de carreira integrando Química Industrial com tecnologia.",
   keywords: [
-    "Data Science",
     "Inteligência Artificial",
     "Python",
     "TypeScript",
@@ -21,9 +20,9 @@ export const metadata = {
   ].join(", "),
   authors: [{ name: "Valdir Albino Wallauer" }],
   openGraph: {
-    title: "Valdir Albino Wallauer | Data Science & Desenvolvimento Web",
+    title: "Valdir Albino Wallauer | Python & Desenvolvimento Web",
     description:
-      "Portfólio profissional de Data Science, IA e Desenvolvimento Web",
+      "Portfólio profissional de Python, IA e Desenvolvimento Web",
     type: "website",
     locale: "pt_BR",
   },
