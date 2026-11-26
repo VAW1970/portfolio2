@@ -49,12 +49,12 @@ const linkOutIcon = (
 
 const projects = [
   {
-    title: "Extração2",
+    title: "Extração Contábil",
     description:
       "Plataforma de extração de dados e documentos com backend Django, banco PostgreSQL com pgvector e execução em containers Docker.",
     badges: ["Python", "Django", "PostgreSQL", "pgvector", "Docker"],
     links: [
-      { label: "Ver Aplicação", url: "https://extracao2.vercel.app/", icon: linkOutIcon },
+      { label: "Ver Aplicação", url: "https://extracao3.vercel.app/", icon: linkOutIcon },
     ],
     gradient: "from-[#00D4FF] to-[#D6B46A]",
     icon: extractIcon,
