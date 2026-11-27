@@ -4,12 +4,9 @@ import { motion, Variants } from "framer-motion";
 
 const flaskIcon = (
   <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} viewBox="0 0 24 24">
-    <path d="M7 4h8l2 8H5z" />
-    <path d="M7 4h8M7 12h8M5 8h1M18 8h1" />
-    <path d="M12 8v4" strokeWidth="2" />
-    <circle cx="12" cy="10" r="0.7" fill="currentColor" />
-    <circle cx="10" cy="12" r="0.5" fill="currentColor" />
-    <circle cx="14" cy="12" r="0.5" fill="currentColor" />
+    <path d="M8 4h8l2 8H6z" />
+    <rect x="9" y="12" width="6" height="8" rx="1" />
+    <path d="M8 8h8M9 14h1M14 14h1M11 10h1M13 10h1" />
   </svg>
 );
 
