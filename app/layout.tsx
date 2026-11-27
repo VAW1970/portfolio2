@@ -45,6 +45,11 @@ export default function RootLayout({ children }: RootLayoutProps) {
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#0A2540" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var e=document.documentElement;if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){e.setAttribute('data-he-theme','dark');e.style.colorScheme='dark'}var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){e.setAttribute('data-he-theme','dark');e.style.colorScheme='dark'}})()`,
+          }}
+        />
       </head>
       <body className="antialiased">
         {/* Sprite de ícones do hedesign (mesma origem, sem CORS) */}
