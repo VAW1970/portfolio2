@@ -6,8 +6,6 @@ import Image from "next/image";
 const projects = [
   {
     title: "Extração Contábil",
-    meta: "Backend • Django • Em breve",
-    status: "producao",
     description:
       "Plataforma de extração de dados e documentos com backend Django, banco PostgreSQL com pgvector e execução em containers Docker.",
     badges: ["Python", "Django", "PostgreSQL", "pgvector", "Docker"],
@@ -20,8 +18,6 @@ const projects = [
   },
   {
     title: "Gerenciamento de Reagentes Químicos",
-    meta: "Backend • Django • Produção",
-    status: "ativo",
     description:
       "Aplicação completa para controle de reagentes químicos com autenticação, gestão de estoque, controle de validade e sistema de alertas automáticos.",
     badges: ["Python", "Django", "PostgreSQL", "Next.js", "Autenticação"],
@@ -34,8 +30,6 @@ const projects = [
   },
   {
     title: "IA — Identificação de Vidrarias de Laboratório",
-    meta: "IA • Visão Computacional • Produção",
-    status: "ativo",
     description:
       "Sistema de visão computacional que utiliza redes neurais convolucionais para classificar automaticamente vidrarias de laboratório a partir de imagens. Interface intuitiva via Streamlit.",
     badges: ["Python", "PyTorch", "TensorFlow", "OpenCV", "Streamlit", "Visão Computacional"],
@@ -48,8 +42,6 @@ const projects = [
   },
   {
     title: "IA com RAG — Assistente para Artigos Científicos",
-    meta: "IA • RAG • Produção",
-    status: "ativo",
     description:
       "Assistente inteligente baseado em RAG (Retrieval-Augmented Generation) que processa PDFs de artigos científicos, extraindo conteúdo e respondendo perguntas contextualizadas com base no documento.",
     badges: ["Python", "LangChain", "TypeScript", "RAG", "Vector DB", "PDF Parsing"],
@@ -101,25 +93,10 @@ export default function Projects() {
                 priority
                 unoptimized
               />
-              <div className="flex items-center justify-between gap-2 pt-2">
-                <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--he-tone-fg)]">
-                  {project.meta.split(" • ")[0]}
-                </span>
-                <span
-                  className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                    project.status === "ativo"
-                      ? "bg-[#0A2540]/10 text-[#00D4FF] border border-[#00D4FF]/30"
-                      : "bg-[#D6B46A]/10 text-[#D6B46A] border border-[#D6B46A]/30"
-                  }`}
-                >
-                  {project.status === "ativo" ? "Produção" : "Em breve"}
-                </span>
-              </div>
             </div>
 
             <div className="he-card__body">
               <h3 className="he-card__title">{project.title}</h3>
-              <p className="text-sm text-[#4B6170] dark:text-[#B9C6D0] mb-4">{project.meta}</p>
 
               <div className="flex flex-wrap gap-2 mb-4">
                 {project.badges.map((badge) => (
