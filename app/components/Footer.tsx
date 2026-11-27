@@ -48,7 +48,7 @@ export default function Footer() {
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
         viewport={{ once: true }}
-        className="relative"
+        className="relative text-center"
       >
         <h3 className="text-xl font-semibold mb-6 text-center">
           <span className="bg-gradient-to-r from-blue-600 via-purple-600 to-blue-600 bg-clip-text text-transparent">
@@ -56,7 +56,7 @@ export default function Footer() {
           </span>
         </h3>
 
-        <p className="text-center text-gray-600 dark:text-gray-400 mb-8 max-w-xl mx-auto">
+        <p className="text-center text-gray-600 dark:text-gray-400 mb-8">
           Estou sempre aberto a novas oportunidades, colaborações e conversas sobre tecnologia, inteligência artificial e desenvolvimento de software.
 
         </p>
