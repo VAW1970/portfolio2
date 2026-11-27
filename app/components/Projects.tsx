@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, Variants } from "framer-motion";
+import Image from "next/image";
 
 const projects = [
   {
@@ -12,6 +13,8 @@ const projects = [
     badges: ["Python", "Django", "PostgreSQL", "pgvector", "Docker"],
     tone: "blue",
     icon: "he-i-file",
+    image:
+      "https://placehold.co/400x300/png?text=Extra%C3%A7%C3%A3o+Cont%C3%A1cil&text2=Em+breve&font=inter&textcolor=%230A2540&bgcolor=%23E0F7FF",
     links: [
       { label: "Em breve", url: "https://extracao3.vercel.app/", disabled: true },
     ],
@@ -25,6 +28,8 @@ const projects = [
     badges: ["Python", "Django", "PostgreSQL", "Next.js", "Autenticação"],
     tone: "accent",
     icon: "he-i-target",
+    image:
+      "https://placehold.co/400x300/png?text=Reagentes+Qu%C3%ADmicos&text2=Produ%C3%A7%C3%A3o&font=inter&textcolor=%230A2540&bgcolor=%23E0F7FF",
     links: [
       { label: "Ver Aplicação", url: "https://vaw.pythonanywhere.com/" },
     ],
@@ -38,6 +43,8 @@ const projects = [
     badges: ["Python", "PyTorch", "TensorFlow", "OpenCV", "Streamlit", "Visão Computacional"],
     tone: "pink",
     icon: "he-i-eye",
+    image:
+      "https://placehold.co/400x300/png?text=Vidrarias+IA&text2=Produ%C3%A7%C3%A3o&font=inter&textcolor=%230A2540&bgcolor=%23D8F3F0",
     links: [
       { label: "Ver Aplicação", url: "https://labglassware.streamlit.app/" },
     ],
@@ -51,6 +58,8 @@ const projects = [
     badges: ["Python", "LangChain", "TypeScript", "RAG", "Vector DB", "PDF Parsing"],
     tone: "ai",
     icon: "he-i-sparkles",
+    image:
+      "https://placehold.co/400x300/png?text=RAG+Artigos&text2=Produ%C3%A7%C3%A3o&font=inter&textcolor=%230A2540&bgcolor=%23F7EED8",
     links: [
       { label: "Ver Assistente", url: "https://vawarticles3.vercel.app" },
     ],
@@ -85,12 +94,16 @@ export default function Projects() {
             viewport={{ once: true, margin: "-50px" }}
             className="he-card group hover:border-[#00D4FF] dark:hover:border-[#00D4FF]/50 transition-colors"
           >
-            <div className="he-card__thumb" data-tone={project.tone}>
-              <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-[var(--he-tone-bg)] text-[var(--he-tone-fg)] shadow-lg mb-2">
-                <svg className="he-i w-10 h-10" aria-hidden="true" focusable="false">
-                  <use href={`/he-sprite.svg#${project.icon}`} />
-                </svg>
-              </div>
+            <div className="he-card__thumb relative h-48 w-full overflow-hidden rounded-2xl bg-gray-50 dark:bg-gray-900" data-tone={project.tone}>
+              <Image
+                src={project.image}
+                alt={project.title}
+                fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                className="rounded-2xl object-cover shadow-lg mb-2"
+                priority
+                unoptimized
+              />
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--he-tone-fg)]">
                   {project.meta.split(" • ")[0]}
