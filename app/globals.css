@@ -1,20 +1,193 @@
 @import "tailwindcss";
+@import "./hedesign.css";
 
-:root {
-  --background-light: #F7F5EF;   /* Paper — fundo editorial claro */
-  --background-dark: #061827;    /* Abyss — fundo escuro */
-  --foreground-light: #142331;   /* Graphite */
-  --foreground-dark: #F7F5EF;    /* Paper */
-  --primary: #0A2540;            /* Navy — principal */
-  --primary-hover: #00D4FF;      /* Signal Cyan — rota e ação */
-  --accent: #D6B46A;             /* Soft Gold — checkpoint */
+:root, [data-he-theme="light"] {
+  /* ── Cores VAW (marca) sobrescrevendo tokens hedesign ── */
+  --he-bg: #F7F5EF;             /* Paper — fundo editorial claro */
+  --he-bg-sunken: #E8E3D8;
+  --he-surface: #ffffff;
+  --he-soft: #F3F0E8;
+  --he-raise: #ffffff;
+
+  /* ── Tinta ── */
+  --he-ink: #142331;            /* Graphite */
+  --he-ink-2: #4B6170;
+  --he-muted: #587084;
+  --he-faint: #587084;
+  --he-ghost: #A39E98;
+
+  /* ── Linhas e realce ── */
+  --he-line: rgba(20, 35, 49, .1);
+  --he-line-strong: rgba(20, 35, 49, .2);
+  --he-hover: rgba(20, 35, 49, .06);
+  --he-hover-strong: rgba(20, 35, 49, .11);
+
+  /* ── Destaque ── */
+  --he-accent: #00D4FF;         /* Signal Cyan */
+  --he-accent-ink: #00B8E0;
+  --he-accent-soft: #E0F7FF;
+  --he-on-accent: #0A2540;
+  --he-danger: #C4352B;
+  --he-danger-soft: #FBECEB;
+  --he-ok: #136C2A;
+  --he-ok-soft: #E0F3E4;
+  --he-scrim: rgba(20, 35, 49, .42);
+  --he-spot: rgba(255, 255, 255, .85);
+
+  /* ── IA: cor própria ── */
+  --he-ai-1: #0A2540;
+  --he-ai-2: #00D4FF;
+  --he-ai-3: #D6B46A;
+  --he-ai: #0A2540;
+  --he-ai-ink: #00D4FF;
+  --he-ai-soft: #E0F7FF;
+  --he-ai-line: #B3E8FF;
+  --he-ai-grad: linear-gradient(135deg, var(--he-ai-1) 0%, var(--he-ai-2) 55%, var(--he-ai-3) 100%);
+
+  /* ── Seis tons (marca VAW) ── */
+  --he-blue: #00D4FF;    --he-blue-fg: #0A2540;    --he-blue-bg: #E0F7FF;    --he-blue-solid: #00D4FF;
+  --he-violet: #D6B46A;  --he-violet-fg: #0A2540;  --he-violet-bg: #F7EED8;  --he-violet-solid: #D6B46A;
+  --he-pink: #19D3C5;    --he-pink-fg: #0A2540;    --he-pink-bg: #D8F3F0;    --he-pink-solid: #19D3C5;
+  --he-orange: #0A2540;  --he-orange-fg: #F7F5EF;  --he-orange-bg: #E8E3D8;  --he-orange-solid: #0A2540;
+  --he-teal: #19D3C5;    --he-teal-fg: #0A2540;    --he-teal-bg: #D8F3F0;    --he-teal-solid: #19D3C5;
+  --he-green: #D6B46A;   --he-green-fg: #0A2540;   --he-green-bg: #F7EED8;   --he-green-solid: #D6B46A;
+  --he-on-tone: #F7F5EF;
+  --he-rail: linear-gradient(90deg, var(--he-blue), var(--he-violet), var(--he-pink), var(--he-orange), var(--he-teal), var(--he-green));
+
+  /* ── Moldura e papel ── */
+  --he-paper: #F7F5EF;
+  --he-paper-ink: #142331;
+  --he-bezel: #0A2540;
+
+  /* ── Avisos ── */
+  --he-toast-bg: #142331;
+  --he-toast-ink: #F7F5EF;
+  --he-toast-error: #5a1d18;
+  --he-toast-shadow: var(--he-shadow-2);
+  --he-knob: #ffffff;
+
+  /* ── Casca ── */
+  --he-sidebar-bg: #F7F5EF;
+  --he-topbar-bg: rgba(247, 245, 239, .86);
+  --he-disabled-bg: #E8E3D8;
+  --he-disabled-ink: #587084;
+
+  /* ── Tipografia ── */
+  --he-font: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  --he-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  /* ── Espaço ── */
+  --he-s-1: 4px;
+  --he-s-2: 8px;
+  --he-s-3: 12px;
+  --he-s-4: 16px;
+  --he-s-5: 24px;
+  --he-s-6: 32px;
+  --he-s-7: 48px;
+  --he-s-8: 64px;
+
+  /* ── Forma ── */
+  --he-r-xs: 6px;
+  --he-r-sm: 10px;
+  --he-r: 14px;
+  --he-r-lg: 20px;
+  --he-r-full: 999px;
+
+  /* ── Elevação ── */
+  --he-shadow-1: 0 1px 2px rgba(20, 35, 49, .05), 0 6px 18px -10px rgba(20, 35, 49, .18);
+  --he-shadow-2: 0 2px 6px rgba(20, 35, 49, .06), 0 18px 44px -18px rgba(20, 35, 49, .32);
+  --he-shadow-pop: 0 0 0 1px var(--he-line), 0 12px 28px -8px rgba(20, 35, 49, .22), 0 32px 80px -24px rgba(20, 35, 49, .4);
+  --he-shadow-ai: 0 1px 2px rgba(20, 35, 49, .06), 0 16px 40px -18px rgba(10, 37, 64, .45);
+
+  /* ── Movimento ── */
+  --he-ease: cubic-bezier(.2, .7, .2, 1);
+  --he-fast: 150ms;
+  --he-med: 220ms;
+
+  /* ── Tokens legados do portfólio ── */
+  --background-light: #F7F5EF;
+  --background-dark: #061827;
+  --foreground-light: #142331;
+  --foreground-dark: #F7F5EF;
+  --primary: #0A2540;
+  --primary-hover: #00D4FF;
+  --accent: #D6B46A;
   --card-light: #ffffff;
   --card-dark: #0A2540;
-  --border-light: #D8E0E3;       /* Line */
+  --border-light: #D8E0E3;
   --border-dark: rgba(255, 255, 255, 0.12);
   --muted: #587084;
   --ink-light: #4B6170;
   --ink-dark: #B9C6D0;
+}
+
+[data-he-theme="dark"] {
+  /* ── Cores VAW (tema escuro) ── */
+  --he-bg: #061827;             /* Abyss — fundo escuro */
+  --he-bg-sunken: #04121C;
+  --he-surface: #0A2540;        /* Navy — cartões escuros */
+  --he-soft: #082033;
+  --he-raise: #0A2540;
+
+  --he-ink: #F7F5EF;            /* Paper — texto principal */
+  --he-ink-2: #B9C6D0;
+  --he-muted: #587084;
+  --he-faint: #587084;
+  --he-ghost: #6D6A64;
+
+  --he-line: rgba(255, 255, 255, .1);
+  --he-line-strong: rgba(255, 255, 255, .2);
+  --he-hover: rgba(255, 255, 255, .06);
+  --he-hover-strong: rgba(255, 255, 255, .12);
+
+  --he-accent: #00D4FF;
+  --he-accent-ink: #80E5FF;
+  --he-accent-soft: #0A2540;
+  --he-on-accent: #0A2540;
+  --he-danger: #FF8A80;
+  --he-danger-soft: #3D2222;
+  --he-ok: #7BDC94;
+  --he-ok-soft: #1F3526;
+  --he-scrim: rgba(0, 0, 0, .6);
+  --he-spot: rgba(255, 255, 255, .045);
+
+  --he-ai-1: #00D4FF;
+  --he-ai-2: #0A2540;
+  --he-ai-3: #D6B46A;
+  --he-ai: #00D4FF;
+  --he-ai-ink: #0A2540;
+  --he-ai-soft: #0A2540;
+  --he-ai-line: #453A66;
+  --he-ai-grad: linear-gradient(135deg, var(--he-ai-1) 0%, var(--he-ai-2) 55%, var(--he-ai-3) 100%);
+
+  --he-blue: #00D4FF;    --he-blue-fg: #0A2540;    --he-blue-bg: #0A2540;    --he-blue-solid: #00D4FF;
+  --he-violet: #D6B46A;  --he-violet-fg: #0A2540;  --he-violet-bg: #0A2540;  --he-violet-solid: #D6B46A;
+  --he-pink: #19D3C5;    --he-pink-fg: #0A2540;    --he-pink-bg: #0A2540;    --he-pink-solid: #19D3C5;
+  --he-orange: #00D4FF;  --he-orange-fg: #0A2540;  --he-orange-bg: #0A2540;  --he-orange-solid: #00D4FF;
+  --he-teal: #19D3C5;    --he-teal-fg: #0A2540;    --he-teal-bg: #0A2540;    --he-teal-solid: #19D3C5;
+  --he-green: #D6B46A;   --he-green-fg: #0A2540;   --he-green-bg: #0A2540;   --he-green-solid: #D6B46A;
+  --he-on-tone: #061827;
+  --he-rail: linear-gradient(90deg, var(--he-blue), var(--he-violet), var(--he-pink), var(--he-orange), var(--he-teal), var(--he-green));
+
+  --he-paper: #061827;
+  --he-paper-ink: #F7F5EF;
+  --he-bezel: #0A2540;
+
+  --he-toast-bg: #34343C;
+  --he-toast-ink: #F6F3EE;
+  --he-toast-error: #5a2420;
+  --he-toast-shadow: var(--he-shadow-pop);
+  --he-knob: #F2F0EB;
+
+  --he-sidebar-bg: #082033;
+  --he-topbar-bg: rgba(6, 24, 39, .86);
+  --he-disabled-bg: #34343C;
+  --he-disabled-ink: #8A867F;
+
+  --he-shadow-1: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 20px -10px rgba(0, 0, 0, .6);
+  --he-shadow-2: 0 2px 6px rgba(0, 0, 0, .4), 0 20px 48px -18px rgba(0, 0, 0, .75);
+  --he-shadow-pop: 0 0 0 1px var(--he-line-strong), 0 12px 28px -8px rgba(0, 0, 0, .6), 0 32px 80px -24px rgba(0, 0, 0, .8);
+  --he-shadow-ai: 0 1px 2px rgba(0, 0, 0, .4), 0 16px 40px -18px rgba(0, 0, 0, .7);
 }
 
 html {

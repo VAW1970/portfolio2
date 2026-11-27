@@ -2,101 +2,50 @@
 
 import { motion, Variants } from "framer-motion";
 
-const flaskIcon = (
-  <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} viewBox="0 0 24 24">
-    <path d="M8 4h8l2 8H6z" />
-    <rect x="9" y="12" width="6" height="8" rx="1" />
-    <path d="M8 8h8M9 14h1M14 14h1M11 10h1M13 10h1" />
-  </svg>
-);
-
-const glasswareIcon = (
-  <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} viewBox="0 0 24 24">
-    <rect x="8" y="4" width="8" height="14" rx="1" />
-    <path d="M8 4h8M8 16h8M7 8h1M16 8h1M7 12h1M16 12h1" />
-    <circle cx="12" cy="10" r="2.5" fill="currentColor" />
-    <circle cx="12" cy="10" r="4.5" />
-    <path d="M16 14L19 17" strokeWidth="2" />
-  </svg>
-);
-
-const ragIcon = (
-  <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} viewBox="0 0 24 24">
-    <rect x="4" y="3" width="12" height="18" rx="1" />
-    <path d="M8 8h5M8 12h4M8 16h6M4 20h16" />
-    <circle cx="18" cy="7" r="1.2" fill="currentColor" />
-    <circle cx="20" cy="10" r="0.8" fill="currentColor" />
-    <circle cx="18" cy="13" r="1.2" fill="currentColor" />
-    <path d="M18 7L20 10M18 13L20 10" strokeWidth="1.5" />
-  </svg>
-);
-
-const extractIcon = (
-  <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} viewBox="0 0 24 24">
-    <rect x="4" y="3" width="12" height="18" rx="1" />
-    <path d="M8 8h5M8 12h4M8 16h6M4 20h16" />
-    <circle cx="19" cy="6" r="1.5" fill="currentColor" />
-    <path d="M19 6L21 4M19 6L21 8M16 6L14 4M16 6L14 8" />
-  </svg>
-);
-
-const pythonIcon = (
-  <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} viewBox="0 0 24 24">
-    <circle cx="12" cy="12" r="3" />
-    <path d="M12 9c-1.7 0-3 1.3-3 3s1.3 3 3 3 3-1.3 3-3-1.3-3-3-3ZM5 5l7 7M19 5l-7 7" />
-  </svg>
-);
-
-const linkOutIcon = (
-  <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} viewBox="0 0 24 24">
-    <path d="M5 12h14M12 5l7 7-7 7" />
-  </svg>
-);
-
 const projects = [
   {
     title: "Extração Contábil",
     description:
       "Plataforma de extração de dados e documentos com backend Django, banco PostgreSQL com pgvector e execução em containers Docker.",
     badges: ["Python", "Django", "PostgreSQL", "pgvector", "Docker"],
+    tone: "blue",
+    icon: "he-i-file",
     links: [
-      { label: "Em breve", url: "https://extracao3.vercel.app/", icon: linkOutIcon, disabled: true },
+      { label: "Em breve", url: "https://extracao3.vercel.app/", disabled: true },
     ],
-    gradient: "from-[#00D4FF] to-[#D6B46A]",
-    icon: extractIcon,
   },
   {
     title: "Gerenciamento de Reagentes Químicos",
     description:
       "Aplicação completa para controle de reagentes químicos com autenticação, gestão de estoque, controle de validade e sistema de alertas automáticos.",
-    badges: ["Python", "Django", "SQLite", "Next.js", "Autenticação"],
+    badges: ["Python", "Django", "PostgreSQL", "Next.js", "Autenticação"],
+    tone: "accent",
+    icon: "he-i-target",
     links: [
-      { label: "Ver Aplicação", url: "https://vaw.pythonanywhere.com/", icon: linkOutIcon },
+      { label: "Ver Aplicação", url: "https://vaw.pythonanywhere.com/" },
     ],
-    gradient: "from-[#0A2540] to-[#00D4FF]",
-    icon: flaskIcon,
   },
   {
     title: "IA — Identificação de Vidrarias de Laboratório",
     description:
       "Sistema de visão computacional que utiliza redes neurais convolucionais para classificar automaticamente vidrarias de laboratório a partir de imagens. Interface intuitiva via Streamlit.",
     badges: ["Python", "PyTorch", "TensorFlow", "OpenCV", "Streamlit", "Visão Computacional"],
+    tone: "pink",
+    icon: "he-i-eye",
     links: [
-      { label: "Ver Aplicação", url: "https://labglassware.streamlit.app/", icon: linkOutIcon },
+      { label: "Ver Aplicação", url: "https://labglassware.streamlit.app/" },
     ],
-    gradient: "from-[#19D3C5] to-[#0A2540]",
-    icon: glasswareIcon,
   },
   {
     title: "IA com RAG — Assistente para Artigos Científicos",
     description:
       "Assistente inteligente baseado em RAG (Retrieval-Augmented Generation) que processa PDFs de artigos científicos, extraindo conteúdo e respondendo perguntas contextualizadas com base no documento.",
     badges: ["Python", "LangChain", "TypeScript", "RAG", "Vector DB", "PDF Parsing"],
+    tone: "ai",
+    icon: "he-i-sparkles",
     links: [
-      { label: "Ver Assistente", url: "https://vawarticles3.vercel.app", icon: linkOutIcon },
+      { label: "Ver Assistente", url: "https://vawarticles3.vercel.app" },
     ],
-    gradient: "from-[#0A2540] to-[#D6B46A]",
-    icon: ragIcon,
   },
 ];
 
@@ -111,18 +60,12 @@ const cardVariant: Variants = {
 
 export default function Projects() {
   return (
-    <section>
-      <motion.h2
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        viewport={{ once: true }}
-        className="section-title"
-      >
-        <span className="bg-gradient-to-r from-[#0A2540] via-[#00D4FF] to-[#D6B46A] bg-clip-text text-transparent">
+    <section className="he-sec">
+      <div className="he-head">
+        <h2 className="he-h2 mb-4 bg-gradient-to-r from-[#0A2540] via-[#00D4FF] to-[#D6B46A] bg-clip-text text-transparent">
           Projetos em Destaque
-        </span>
-      </motion.h2>
+        </h2>
+      </div>
 
       <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-6">
         {projects.map((project) => (
@@ -132,44 +75,45 @@ export default function Projects() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-50px" }}
-            className="group card rounded-2xl p-6 flex flex-col h-full relative overflow-hidden hover:shadow-2xl transition-all duration-300"
+            className="he-card group hover:border-[#00D4FF] dark:hover:border-[#00D4FF]/50 transition-colors"
           >
-            <div className={`absolute top-0 left-0 w-full h-1 bg-gradient-to-r ${project.gradient}`} />
-            <div className={`absolute -top-20 -right-20 w-40 h-40 bg-gradient-to-br ${project.gradient} opacity-5 rounded-full blur-3xl group-hover:opacity-10 transition-opacity`} />
+            <div className="he-card__thumb" data-tone={project.tone}>
+              <svg className="he-i w-10 h-10" aria-hidden="true" focusable="false">
+                <use href={`/he-sprite.svg#${project.icon}`} />
+              </svg>
+            </div>
 
-            <div className="flex items-start gap-4 mb-4">
-              <div className={`inline-flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br ${project.gradient} text-white shadow-lg group-hover:scale-110 transition-transform duration-300 flex-shrink-0`}>
-                {project.icon}
+            <div className="he-card__body">
+              <h3 className="he-card__title">{project.title}</h3>
+
+              <div className="flex flex-wrap gap-2 mb-4">
+                {project.badges.map((badge) => (
+                  <span
+                    key={badge}
+                    className="he-badge px-3 py-1.5 rounded-full text-xs font-medium border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 text-gray-700 dark:text-gray-300 hover:border-[#00D4FF] dark:hover:border-[#00D4FF]/50 hover:text-[#00D4FF] dark:hover:text-[#00D4FF] transition-colors cursor-default"
+                  >
+                    {badge}
+                  </span>
+                ))}
               </div>
-              <h3 className="text-xl font-semibold flex-1 break-words">
-                {project.title}
-              </h3>
+
+              <p className="text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">
+                {project.description}
+              </p>
             </div>
 
-            <div className="flex flex-wrap gap-2 mb-4">
-              {project.badges.map((badge) => (
-                <span
-                  key={badge}
-                  className="px-3 py-1.5 rounded-full text-xs font-medium border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 text-gray-700 dark:text-gray-300 hover:border-[#00D4FF] dark:hover:border-[#00D4FF]/50 hover:text-[#00D4FF] dark:hover:text-[#00D4FF] transition-colors cursor-default"
-                >
-                  {badge}
-                </span>
-              ))}
-            </div>
-
-            <p className="text-gray-600 dark:text-gray-400 mb-6 flex-grow leading-relaxed">
-              {project.description}
-            </p>
-
-            <div className="flex flex-wrap gap-3 mt-auto">
+            <div className="he-card__foot flex flex-wrap gap-3 mt-auto">
               {project.links.map((link) => (
                 ('disabled' in link && link.disabled) ? (
                   <button
                     key={link.url}
                     disabled
-                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-gray-200 dark:bg-gray-700 text-gray-500 dark:text-gray-400 text-sm font-medium cursor-not-allowed opacity-50 transition-all"
+                    className="he-btn he-btn--ghost flex items-center gap-2 px-4 py-3 text-sm font-medium cursor-not-allowed opacity-50"
                   >
-                    {link.icon} {link.label}
+                    <svg className="he-i w-4 h-4" aria-hidden="true" focusable="false">
+                      <use href="/he-sprite.svg#he-i-external" />
+                    </svg>
+                    {link.label}
                   </button>
                 ) : (
                   <a
@@ -177,9 +121,11 @@ export default function Projects() {
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`group/btn inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-gradient-to-r ${project.gradient} text-white text-sm font-medium transition-all duration-300 hover:shadow-lg hover:shadow-[#00D4FF]/30 hover:scale-105`}
+                    className={`he-btn he-btn--soft flex items-center gap-2 px-4 py-3 text-sm font-medium hover:bg-[#0A2540]/10 dark:hover:bg-[#00D4FF]/10 border border-[#D8E0E3] dark:border-white/10 text-[#142331] dark:text-[#F7F5EF] transition-colors`}
                   >
-                    {link.icon}
+                    <svg className="he-i w-4 h-4" aria-hidden="true" focusable="false">
+                      <use href="/he-sprite.svg#he-i-external" />
+                    </svg>
                     {link.label}
                   </a>
                 )

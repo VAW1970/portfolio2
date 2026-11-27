@@ -47,6 +47,30 @@ export default function RootLayout({ children }: RootLayoutProps) {
         <meta name="theme-color" content="#0A2540" />
       </head>
       <body className="antialiased">
+        {/* Sprite de ícones do hedesign (mesma origem, sem CORS) */}
+        <svg style={{ display: "none" }}>
+          <use href="/he-sprite.svg#he-i-arrow_right" />
+          <use href="/he-sprite.svg#he-i-external" />
+          <use href="/he-sprite.svg#he-i-folder" />
+          <use href="/he-sprite.svg#he-i-image" />
+          <use href="/he-sprite.svg#he-i-file" />
+          <use href="/he-sprite.svg#he-i-link" />
+          <use href="/he-sprite.svg#he-i-check" />
+          <use href="/he-sprite.svg#he-i-chevron_right" />
+          <use href="/he-sprite.svg#he-i-sparkles" />
+          <use href="/he-sprite.svg#he-i-bulb" />
+          <use href="/he-sprite.svg#he-i-board" />
+          <use href="/he-sprite.svg#he-i-grid" />
+          <use href="/he-sprite.svg#he-i-library" />
+          <use href="/he-sprite.svg#he-i-comment" />
+          <use href="/he-sprite.svg#he-i-video" />
+          <use href="/he-sprite.svg#he-i-mic" />
+          <use href="/he-sprite.svg#he-i-help" />
+          <use href="/he-sprite.svg#he-i-clock" />
+          <use href="/he-sprite.svg#he-i-user" />
+          <use href="/he-sprite.svg#he-i-target" />
+          <use href="/he-sprite.svg#he-i-camera" />
+        </svg>
         <Providers>
           {children}
         </Providers>
