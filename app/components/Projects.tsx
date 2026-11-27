@@ -4,33 +4,42 @@ import { motion, Variants } from "framer-motion";
 
 const flaskIcon = (
   <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} viewBox="0 0 24 24">
-    <path d="M7 4h8a1 1 0 011 1v12a1 1 0 01-1 1H7a1 1 0 01-1-1V5a1 1 0 011-1Z" />
-    <path d="M7 10h8M9 6h4M9 14h4" />
+    <path d="M7 4h8l2 8H5z" />
+    <path d="M7 4h8M7 12h8M5 8h1M18 8h1" />
+    <path d="M12 8v4" strokeWidth="2" />
+    <circle cx="12" cy="10" r="0.7" fill="currentColor" />
+    <circle cx="10" cy="12" r="0.5" fill="currentColor" />
+    <circle cx="14" cy="12" r="0.5" fill="currentColor" />
   </svg>
 );
 
 const glasswareIcon = (
   <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} viewBox="0 0 24 24">
-    <circle cx="12" cy="13" r="6" />
-    <path d="M12 7V6M6 13h1M18 13h1M9 16L12 19L15 16" />
+    <rect x="8" y="4" width="8" height="14" rx="1" />
+    <path d="M8 4h8M8 16h8M7 8h1M16 8h1M7 12h1M16 12h1" />
+    <circle cx="12" cy="10" r="2.5" fill="currentColor" />
+    <circle cx="12" cy="10" r="4.5" />
+    <path d="M16 14L19 17" strokeWidth="2" />
   </svg>
 );
 
 const ragIcon = (
   <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} viewBox="0 0 24 24">
-    <rect x="5" y="3" width="10" height="18" rx="1" />
-    <path d="M9 8h4M9 12h4M9 16h3M5 20h14" />
-    <circle cx="8" cy="10" r="1" fill="currentColor" />
-    <circle cx="14" cy="14" r="1" fill="currentColor" />
-    <path d="M8 10L14 14" strokeWidth={1.5} />
+    <rect x="4" y="3" width="12" height="18" rx="1" />
+    <path d="M8 8h5M8 12h4M8 16h6M4 20h16" />
+    <circle cx="18" cy="7" r="1.2" fill="currentColor" />
+    <circle cx="20" cy="10" r="0.8" fill="currentColor" />
+    <circle cx="18" cy="13" r="1.2" fill="currentColor" />
+    <path d="M18 7L20 10M18 13L20 10" strokeWidth="1.5" />
   </svg>
 );
 
 const extractIcon = (
   <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} viewBox="0 0 24 24">
-    <rect x="5" y="3" width="10" height="18" rx="1" />
-    <path d="M9 8h6M9 12h6M9 16h6" />
-    <path d="M12 6V14M9 11L12 14L15 11" />
+    <rect x="4" y="3" width="12" height="18" rx="1" />
+    <path d="M8 8h5M8 12h4M8 16h6M4 20h16" />
+    <circle cx="19" cy="6" r="1.5" fill="currentColor" />
+    <path d="M19 6L21 4M19 6L21 8M16 6L14 4M16 6L14 8" />
   </svg>
 );
 
@@ -54,7 +63,7 @@ const projects = [
       "Plataforma de extração de dados e documentos com backend Django, banco PostgreSQL com pgvector e execução em containers Docker.",
     badges: ["Python", "Django", "PostgreSQL", "pgvector", "Docker"],
     links: [
-      { label: "Ver Aplicação", url: "https://extracao3.vercel.app/", icon: linkOutIcon },
+      { label: "Em breve", url: "https://extracao3.vercel.app/", icon: linkOutIcon, disabled: true },
     ],
     gradient: "from-[#00D4FF] to-[#D6B46A]",
     icon: extractIcon,
@@ -65,8 +74,8 @@ const projects = [
       "Aplicação completa para controle de reagentes químicos com autenticação, gestão de estoque, controle de validade e sistema de alertas automáticos.",
     badges: ["Python", "Django", "SQLite", "Next.js", "Autenticação"],
     links: [
-          { label: "Ver Aplicação", url: "https://vaw.pythonanywhere.com/", icon: pythonIcon },
-        ],
+      { label: "Ver Aplicação", url: "https://vaw.pythonanywhere.com/", icon: linkOutIcon },
+    ],
     gradient: "from-[#0A2540] to-[#00D4FF]",
     icon: flaskIcon,
   },
@@ -157,16 +166,26 @@ export default function Projects() {
 
             <div className="flex flex-wrap gap-3 mt-auto">
               {project.links.map((link) => (
-                <a
-                  key={link.url}
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`group/btn inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-gradient-to-r ${project.gradient} text-white text-sm font-medium transition-all duration-300 hover:shadow-lg hover:shadow-[#00D4FF]/30 hover:scale-105`}
-                >
-                  {link.icon}
-                  {link.label}
-                </a>
+                ('disabled' in link && link.disabled) ? (
+                  <button
+                    key={link.url}
+                    disabled
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-gray-200 dark:bg-gray-700 text-gray-500 dark:text-gray-400 text-sm font-medium cursor-not-allowed opacity-50 transition-all"
+                  >
+                    {link.icon} {link.label}
+                  </button>
+                ) : (
+                  <a
+                    key={link.url}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`group/btn inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-gradient-to-r ${project.gradient} text-white text-sm font-medium transition-all duration-300 hover:shadow-lg hover:shadow-[#00D4FF]/30 hover:scale-105`}
+                  >
+                    {link.icon}
+                    {link.label}
+                  </a>
+                )
               ))}
             </div>
           </motion.article>
