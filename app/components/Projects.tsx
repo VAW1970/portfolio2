@@ -13,8 +13,7 @@ const projects = [
     badges: ["Python", "Django", "PostgreSQL", "pgvector", "Docker"],
     tone: "blue",
     icon: "he-i-file",
-    image:
-      "https://placehold.co/400x300/png?text=Extra%C3%A7%C3%A3o+Cont%C3%A1cil&text2=Em+breve&font=inter&textcolor=%230A2540&bgcolor=%23E0F7FF",
+    image: "/Extracaocontabil.png",
     links: [
       { label: "Em breve", url: "https://extracao3.vercel.app/", disabled: true },
     ],
@@ -28,8 +27,7 @@ const projects = [
     badges: ["Python", "Django", "PostgreSQL", "Next.js", "Autenticação"],
     tone: "accent",
     icon: "he-i-target",
-    image:
-      "https://placehold.co/400x300/png?text=Reagentes+Qu%C3%ADmicos&text2=Produ%C3%A7%C3%A3o&font=inter&textcolor=%230A2540&bgcolor=%23E0F7FF",
+    image: "/Gerenciadordereagentes.png",
     links: [
       { label: "Ver Aplicação", url: "https://vaw.pythonanywhere.com/" },
     ],
@@ -43,8 +41,7 @@ const projects = [
     badges: ["Python", "PyTorch", "TensorFlow", "OpenCV", "Streamlit", "Visão Computacional"],
     tone: "pink",
     icon: "he-i-eye",
-    image:
-      "https://placehold.co/400x300/png?text=Vidrarias+IA&text2=Produ%C3%A7%C3%A3o&font=inter&textcolor=%230A2540&bgcolor=%23D8F3F0",
+    image: "/Identificavidrarias.png",
     links: [
       { label: "Ver Aplicação", url: "https://labglassware.streamlit.app/" },
     ],
@@ -58,8 +55,7 @@ const projects = [
     badges: ["Python", "LangChain", "TypeScript", "RAG", "Vector DB", "PDF Parsing"],
     tone: "ai",
     icon: "he-i-sparkles",
-    image:
-      "https://placehold.co/400x300/png?text=RAG+Artigos&text2=Produ%C3%A7%C3%A3o&font=inter&textcolor=%230A2540&bgcolor=%23F7EED8",
+    image: "/Assistenteartigos.jpg",
     links: [
       { label: "Ver Assistente", url: "https://vawarticles3.vercel.app" },
     ],
