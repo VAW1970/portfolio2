@@ -7,19 +7,19 @@ const skillCategories = [
     title: "Backend & Automação",
     tone: "blue",
     icon: "he-i-board",
-    skills: ["Python", "Django", "PostgreSQL", "ETL & Dados", "Git/GitHub"],
+    skills: ["Python", "Django", "PostgreSQL", "pgvector", "Docker", "Git/GitHub"],
   },
   {
     title: "Web & Frontend",
     tone: "violet",
     icon: "he-i-image",
-    skills: ["Next.js", "React", "TypeScript", "JavaScript", "Streamlit"],
+    skills: ["Next.js", "React", "TypeScript"],
   },
   {
     title: "Inteligência Artificial",
     tone: "ai",
     icon: "he-i-sparkles",
-    skills: ["LangChain", "RAG", "PDF Parsing", "Machine Learning"],
+    skills: ["LangChain", "RAG", "PDF Parsing", "Machine Learning", "Streamlit", "Vector DB"],
   },
   {
     title: "Visão Computacional",
