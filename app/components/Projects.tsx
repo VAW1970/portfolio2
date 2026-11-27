@@ -91,16 +91,17 @@ export default function Projects() {
             className="he-card group hover:border-[#00D4FF] dark:hover:border-[#00D4FF]/50 transition-colors"
           >
             <div className="he-card__thumb relative h-48 w-full overflow-hidden rounded-2xl bg-gray-50 dark:bg-gray-900" data-tone={project.tone}>
+              <div className="absolute inset-0 bg-black/20 dark:bg-white/10" />
               <Image
                 src={project.image}
                 alt={project.title}
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                className="rounded-2xl object-cover shadow-lg mb-2"
+                className="rounded-2xl object-cover opacity-60 group-hover:opacity-100 transition-opacity duration-300"
                 priority
                 unoptimized
               />
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center justify-between gap-2 pt-2">
                 <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--he-tone-fg)]">
                   {project.meta.split(" • ")[0]}
                 </span>
