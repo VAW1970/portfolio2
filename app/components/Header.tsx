@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Image from "next/image";
 
 const contactLinks = [
   {
@@ -68,26 +67,6 @@ export default function Header() {
               </a>
             ))}
           </div>
-        </div>
-      </motion.div>
-
-      <motion.div
-        initial={{ opacity: 0, x: 20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.6, delay: 0.3 }}
-        className="order-1 md:order-2 flex justify-center md:justify-end"
-      >
-        <div className="relative group">
-          <div className="absolute inset-0 bg-gradient-to-br from-[#0A2540]/30 to-[#00D4FF]/30 rounded-3xl blur-2xl group-hover:blur-3xl transition-all duration-500" />
-          <div className="absolute inset-0 bg-gradient-to-br from-[#0A2540]/20 to-[#00D4FF]/20 rounded-3xl blur-xl group-hover:blur-2xl transition-all duration-500 delay-100" />
-          <Image
-            src="/VAW.jpeg"
-            alt="Valdir Albino Wallauer"
-            width={280}
-            height={360}
-            className="relative rounded-3xl shadow-2xl object-cover ring-4 ring-white/20 dark:ring-white/10 group-hover:scale-[1.02] transition-transform duration-500"
-            priority
-          />
         </div>
       </motion.div>
     </section>
