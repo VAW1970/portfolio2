@@ -12,13 +12,6 @@ const projects = [
     badges: ["Python", "Django", "PostgreSQL", "pgvector", "Docker"],
     tone: "blue",
     icon: "he-i-file",
-    thumb: (
-      <svg className="w-full h-full" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} viewBox="0 0 24 24">
-        <rect x="5" y="3" width="14" height="18" rx="1" />
-        <path d="M9 8h6M9 12h6M9 16h6" />
-        <circle cx="19" cy="6" r="1.5" fill="currentColor" />
-      </svg>
-    ),
     links: [
       { label: "Em breve", url: "https://extracao3.vercel.app/", disabled: true },
     ],
@@ -32,14 +25,6 @@ const projects = [
     badges: ["Python", "Django", "PostgreSQL", "Next.js", "Autenticação"],
     tone: "accent",
     icon: "he-i-target",
-    thumb: (
-      <svg className="w-full h-full" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} viewBox="0 0 24 24">
-        <path d="M7 4h8l2 8H5z" />
-        <rect x="9" y="12" width="6" height="8" rx="1" />
-        <path d="M8 8h8M9 14h1M14 14h1M11 10h1M13 10h1" />
-        <path d="M12 8v4" strokeWidth="2" />
-      </svg>
-    ),
     links: [
       { label: "Ver Aplicação", url: "https://vaw.pythonanywhere.com/" },
     ],
@@ -53,15 +38,6 @@ const projects = [
     badges: ["Python", "PyTorch", "TensorFlow", "OpenCV", "Streamlit", "Visão Computacional"],
     tone: "pink",
     icon: "he-i-eye",
-    thumb: (
-      <svg className="w-full h-full" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} viewBox="0 0 24 24">
-        <rect x="8" y="4" width="8" height="14" rx="1" />
-        <path d="M8 4h8M8 16h8M7 8h1M16 8h1M7 12h1M16 12h1" />
-        <circle cx="12" cy="10" r="2.5" fill="currentColor" />
-        <path d="M16 14L19 17" strokeWidth="2" />
-        <circle cx="18" cy="17" r="1" fill="currentColor" />
-      </svg>
-    ),
     links: [
       { label: "Ver Aplicação", url: "https://labglassware.streamlit.app/" },
     ],
@@ -75,16 +51,6 @@ const projects = [
     badges: ["Python", "LangChain", "TypeScript", "RAG", "Vector DB", "PDF Parsing"],
     tone: "ai",
     icon: "he-i-sparkles",
-    thumb: (
-      <svg className="w-full h-full" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} viewBox="0 0 24 24">
-        <rect x="4" y="3" width="12" height="18" rx="1" />
-        <path d="M8 8h5M8 12h4M8 16h6M4 20h16" />
-        <circle cx="18" cy="7" r="1.2" fill="currentColor" />
-        <circle cx="20" cy="10" r="0.8" fill="currentColor" />
-        <circle cx="18" cy="13" r="1.2" fill="currentColor" />
-        <path d="M18 7L20 10M18 13L20 10" strokeWidth="1.5" />
-      </svg>
-    ),
     links: [
       { label: "Ver Assistente", url: "https://vawarticles3.vercel.app" },
     ],
@@ -121,7 +87,9 @@ export default function Projects() {
           >
             <div className="he-card__thumb" data-tone={project.tone}>
               <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-[var(--he-tone-bg)] text-[var(--he-tone-fg)] shadow-lg mb-2">
-                {project.thumb}
+                <svg className="he-i w-10 h-10" aria-hidden="true" focusable="false">
+                  <use href={`/he-sprite.svg#${project.icon}`} />
+                </svg>
               </div>
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--he-tone-fg)]">
