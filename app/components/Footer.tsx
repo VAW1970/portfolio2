@@ -57,8 +57,8 @@ export default function Footer() {
         </h3>
 
         <p className="text-center text-gray-600 dark:text-gray-400 mb-8 max-w-xl mx-auto">
-          Estou sempre aberto a novas oportunidades, colaborações e conversas 
-          sobre tecnologia, inteligência artificial e desenvolvimento de software.
+          Estou sempre aberto a novas oportunidades, colaborações e conversas sobre tecnologia, inteligência artificial e desenvolvimento de software.
+
         </p>
 
         <div className="flex flex-col sm:flex-row justify-center gap-4 mb-8">
