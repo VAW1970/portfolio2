@@ -35,7 +35,7 @@ export default function Header() {
         className="order-2 md:order-1"
       >
         <div className="he-head">
-          <div className="he-head__main">
+          <div className="he-head__main text-center">
             <p className="he-label he-faint uppercase tracking-wider mb-2">
               Portfólio Profissional
             </p>
@@ -46,12 +46,10 @@ export default function Header() {
               Python • IA • Desenvolvimento Web
             </p>
             <p className="he-text mb-6 leading-relaxed">
-              Obrigado por visitar meu portfólio! Sou um profissional em transição para a área de
-              Tecnologia, integrando minha trajetória na Química Industrial com novas competências em
-              programação, inteligência artificial e desenvolvimento web.
+              Obrigado por visitar meu portfólio! Sou um profissional em transição para a área de Tecnologia, integrando minha trajetória na Química Industrial com novas competências em programação, inteligência artificial e desenvolvimento web.
             </p>
           </div>
-          <div className="he-head__actions flex flex-wrap gap-3">
+          <div className="he-head__actions flex flex-wrap gap-3 justify-center">
             {contactLinks.map((contact) => (
               <a
                 key={contact.label}

@@ -19,7 +19,7 @@ const projects = [
   {
     title: "Gerenciamento de Reagentes Químicos",
     description:
-      "Aplicação completa para controle de reagentes químicos com autenticação, gestão de estoque, controle de validade e sistema de alertas automáticos.",
+      "Aplicação completa para controle de reagentes químicos com autenticação, gestão de estoque, controle de validade e sistema de alertas automáticos. Acesso: user: admin | pass: Reagente@2026",
     badges: ["Python", "Django", "PostgreSQL", "Next.js"],
     tone: "accent",
     icon: "he-i-target",
