@@ -7,13 +7,13 @@ const projects = [
   {
     title: "Extração Contábil",
     description:
-      "Plataforma de extração de dados e documentos com backend Django, banco PostgreSQL com pgvector e execução em containers Docker.",
-    badges: ["Python", "Django", "PostgreSQL", "pgvector", "Docker"],
+      "Plataforma de extração de dados e documentos com backend Django, banco SQLite local na VPS, upload de PDF/imagem/XML e extração via LLM (NVIDIA API ou Ollama).",
+    badges: ["Python", "Django", "SQLite", "LLM", "NVIDIA", "Ollama"],
     tone: "blue",
     icon: "he-i-file",
     image: "/Extracaocontabil.png",
     links: [
-      { label: "Em breve", url: "https://extracao3.vercel.app/", disabled: true },
+      { label: "Ver Aplicação", url: "https://consultoria.srv.br/extracao4/" },
     ],
   },
   {
@@ -25,7 +25,7 @@ const projects = [
     icon: "he-i-target",
     image: "/Gerenciadordereagentes.png",
     links: [
-      { label: "Ver Aplicação", url: "https://vaw.pythonanywhere.com/" },
+      { label: "Ver Aplicação", url: "https://consultoria.srv.br/chemstore2/" },
     ],
   },
   {
@@ -37,7 +37,7 @@ const projects = [
     icon: "he-i-eye",
     image: "/Identificavidrarias.png",
     links: [
-      { label: "Ver Aplicação", url: "https://labglassware.streamlit.app/" },
+      { label: "Ver Aplicação", url: "https://consultoria.srv.br/labglassware3" },
     ],
   },
   {
@@ -49,7 +49,19 @@ const projects = [
     icon: "he-i-sparkles",
     image: "/Assistenteartigos.jpg",
     links: [
-      { label: "Ver Assistente", url: "https://vawarticles3.vercel.app" },
+      { label: "Ver Assistente", url: "https://consultoria.srv.br/articles3" },
+    ],
+  },
+  {
+    title: "Programa 5S — Sistema de Auditorias",
+    description:
+      "Sistema completo para gerenciamento de auditorias do Programa 5S (Seiri, Seiton, Seiso, Seiketsu, Shitsuke), desenvolvido com Flask + SQLite. Avaliação de 25 itens por auditoria, upload de evidências, relatórios por setor e período, dashboard com médias e pontos totais.",
+    badges: ["Python", "Flask", "SQLite", "HTML", "CSS"],
+    tone: "green",
+    icon: "he-i-target",
+    image: "/programa5s.png",
+    links: [
+      { label: "Ver Aplicação", url: "https://consultoria.srv.br/programa5s/" },
     ],
   },
 ];
@@ -82,14 +94,14 @@ export default function Projects() {
             viewport={{ once: true, margin: "-50px" }}
             className="he-card group hover:border-[#00D4FF] dark:hover:border-[#00D4FF]/50 transition-colors"
           >
-            <div className="he-card__thumb relative h-48 w-full overflow-hidden rounded-2xl bg-gray-50 dark:bg-gray-900" data-tone={project.tone}>
-              <div className="absolute inset-0 bg-black/20 dark:bg-white/10" />
+            <div className="he-card__thumb relative h-72 w-full overflow-hidden rounded-2xl bg-gray-50 dark:bg-gray-900" data-tone={project.tone}>
+              <div className="absolute inset-0 bg-black/10 dark:bg-white/5" />
               <Image
                 src={project.image}
                 alt={project.title}
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                className="rounded-2xl object-cover opacity-60 group-hover:opacity-100 transition-opacity duration-300"
+                className="rounded-2xl object-contain opacity-90 group-hover:opacity-100 transition-opacity duration-300"
                 priority
                 unoptimized
               />
